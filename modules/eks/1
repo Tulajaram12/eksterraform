@@ -1,0 +1,30 @@
+variable "eks_cluster_name" {
+  description = "name of the cluster"
+  type = string
+}
+
+variable "eks_version" {
+  description = "version of eks"
+  type = string
+}
+
+variable "environment" {
+  description = "the environmnet"
+  type = string
+}
+
+variable "service_ipv4_cidr" {
+  description = "The CIDR range used by the EKS service network (usually 10.100.0.0/16)"
+  type        = string
+}
+
+variable "cluster_role_name" {
+  description = "IAM role name for the EKS control plane"
+  type        = string
+}
+
+variable "node_role_name" {
+  description = "IAM role name for the EKS worker nodes"
+  type        = string
+}
+

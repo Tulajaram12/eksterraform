@@ -1,0 +1,36 @@
+data "aws_iam_role" "eks_node_role" {
+  name = aws_iam_role.eks_node_role.name
+}
+
+data "aws_iam_user" "eks_admin" {
+  user_name = "admin"
+}
+
+
+resource "kubernetes_config_map" "aws_auth" {
+  depends_on = [aws_eks_cluster.this]
+
+  metadata {
+    name      = "aws-auth"
+    namespace = "kube-system"
+  }
+
+  data = {
+    mapRoles = yamlencode([
+      {
+        rolearn  = data.aws_iam_role.eks_node_role.arn
+        username = "system:node:{{EC2PrivateDNSName}}"
+        groups   = ["system:bootstrappers", "system:nodes"]
+      }
+    ])
+
+    mapUsers = yamlencode([
+      {
+        userarn  = data.aws_iam_user.eks_admin.arn
+        username = "admin"
+        groups   = ["system:masters"]
+      }
+    ])
+
+  }
+}
